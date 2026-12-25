@@ -1,0 +1,917 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #243247;
+    line-height: 1.6;
+    background: #ffffff;
+}
+
+a {
+    text-decoration: none;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Header */
+.topbar {
+    background: #102b4e;
+    color: white;
+    text-align: right;
+    padding: 8px 5%;
+}
+
+.topbar a {
+    color: white;
+    margin-left: 18px;
+    font-size: 14px;
+}
+
+.topbar a:hover {
+    color: #eab548;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 0;
+    overflow: visible;
+}
+
+.university {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    width: 75px;
+    height: 75px;
+    background: white;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 0;
+    flex-shrink: 0;
+}
+
+.logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.university h1 {
+    color: #102b4e;
+    font-size: 30px;
+}
+
+.university p {
+    color: #65758a;
+}
+
+.search {
+    display: flex;
+    border: 1px solid #bbb;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.search input {
+    width: 180px;
+    padding: 10px;
+    border: none;
+    outline: none;
+}
+
+.search button {
+    background: #eab548;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+.powered-by {
+    width: 140px;
+    height: 75px;
+    flex: 0 0 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+}
+
+.powered-by p {
+    font-size: 12px;
+    color: #65758a;
+}
+
+.powered-by img {
+    width: 140px;
+    height: 55px;
+    max-width: none;
+    object-fit: contain;
+    display: block;
+}
+
+/* Navigation */
+nav {
+    background: #102b4e;
+}
+
+.nav-links {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: white;
+    padding: 15px;
+    display: block;
+}
+
+.nav-links a:hover {
+    background: #244d77;
+    color: #f0bd54;
+}
+
+/* Hero */
+.hero {
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    color: white;
+    background:
+        linear-gradient(90deg,
+        rgba(9, 31, 57, 0.9),
+        rgba(9, 31, 57, 0.35)),
+        url("https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1600&q=80")
+        center/cover;
+}
+
+.hero-content {
+    padding: 55px 0;
+}
+
+.hero h2 {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    background: #eab548;
+    color: #102b4e;
+    padding: 12px 20px;
+    margin: 5px 8px 5px 0;
+    border-radius: 4px;
+    font-weight: bold;
+    border: 2px solid #eab548;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: white;
+    border-color: white;
+}
+
+.btn-outline {
+    background: transparent;
+    color: white;
+    border-color: white;
+}
+
+/* Sections */
+section {
+    padding: 65px 0;
+    scroll-margin-top: 20px;
+}
+
+.section-title {
+    color: #102b4e;
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.underline {
+    width: 75px;
+    height: 4px;
+    background: #eab548;
+    margin-bottom: 25px;
+}
+
+/* About */
+.about {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.about p {
+    color: #637186;
+    margin-bottom: 15px;
+}
+
+.about img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* Dean message */
+.dean-section {
+    background: #f3f6fa;
+}
+
+.dean {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.dean img {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.dean h3 {
+    color: #174a78;
+    margin-bottom: 12px;
+}
+
+.dean p {
+    color: #637186;
+    margin-bottom: 15px;
+}
+
+/* Events & Announcements Dual Panel (Home Page) */
+.updates-band {
+    background: #0a2a5e;
+    padding: 55px 0;
+}
+
+.updates-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.updates-panel {
+    background: #051d44;
+    padding: 34px 30px;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.updates-heading {
+    color: #ffffff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 28px;
+    letter-spacing: 1px;
+    margin-bottom: 22px;
+}
+
+.updates-list {
+    list-style: none;
+    margin-bottom: 24px;
+}
+
+.updates-list li {
+    margin-bottom: 18px;
+}
+
+.update-item-link {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    color: #ffffff;
+    transition: color 0.2s ease;
+}
+
+.update-item-link:hover {
+    color: #f0bd54;
+}
+
+.arrow-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #6a674d;
+    color: #eab548;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.update-text {
+    display: flex;
+    flex-direction: column;
+    font-size: 15px;
+    line-height: 1.45;
+}
+
+.update-meta {
+    color: #b7c6db;
+    font-size: 12px;
+    margin-top: 2px;
+}
+
+.update-empty {
+    color: #b7c6db;
+    font-style: italic;
+}
+
+.view-all-link {
+    color: #eab548;
+    font-style: italic;
+    font-size: 17px;
+    text-decoration: underline;
+    align-self: flex-start;
+    margin-left: 48px;
+}
+
+.view-all-link:hover {
+    color: #ffffff;
+}
+
+/* Cards */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    padding: 25px;
+    border: 1px solid #dce3eb;
+    border-radius: 6px;
+}
+
+.card h3 {
+    color: #102b4e;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #637186;
+    margin-bottom: 12px;
+}
+
+.card-link {
+    color: #102b4e;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.card-link:hover {
+    color: #eab548;
+}
+
+.card-links-row {
+    display: flex;
+    gap: 16px;
+}
+
+/* Sub-page Banners & Breadcrumbs */
+.page-banner {
+    background: #f3f6fa;
+    padding: 40px 0;
+    border-bottom: 1px solid #dce3eb;
+}
+
+.breadcrumb {
+    font-size: 14px;
+    color: #637186;
+    margin-bottom: 10px;
+}
+
+.breadcrumb a {
+    color: #102b4e;
+    font-weight: bold;
+}
+
+.banner-subtitle {
+    color: #637186;
+    max-width: 720px;
+}
+
+/* Academics Course Grid */
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.course-card {
+    border: 1px solid #dce3eb;
+    border-radius: 8px;
+    padding: 24px;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(16, 43, 78, 0.04);
+}
+
+.course-card-top,
+.course-header-meta {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.degree-badge {
+    background: #102b4e;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 4px;
+}
+
+.sem-badge {
+    background: #fdf3dc;
+    color: #8a620f;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 4px;
+}
+
+.course-card h3 {
+    color: #102b4e;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.course-card p {
+    color: #637186;
+    margin-bottom: 18px;
+    flex-grow: 1;
+}
+
+/* Course Detail */
+.course-detail-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.about-course-box {
+    border: 1px solid #dce3eb;
+    border-radius: 8px;
+    padding: 28px;
+    background: #ffffff;
+}
+
+.about-course-box h3 {
+    color: #102b4e;
+    font-size: 24px;
+    margin-bottom: 14px;
+}
+
+.course-description p {
+    color: #4a596d;
+    margin-bottom: 12px;
+}
+
+.syllabus-box {
+    margin-top: 24px;
+    padding: 20px;
+    background: #f3f6fa;
+    border-left: 4px solid #eab548;
+    border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.syllabus-box h4 {
+    color: #102b4e;
+    margin-bottom: 4px;
+}
+
+.syllabus-box p {
+    color: #637186;
+    font-size: 14px;
+}
+
+.resources-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.resource-card {
+    border: 1px solid #dce3eb;
+    border-radius: 8px;
+    padding: 26px;
+    background: #ffffff;
+}
+
+.resource-card h3 {
+    color: #102b4e;
+    margin-bottom: 10px;
+}
+
+.resource-card p {
+    color: #637186;
+    margin-bottom: 18px;
+}
+
+/* Accordions (Notes & PYQs) */
+.accordion-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.semester-accordion {
+    border: 1px solid #dce3eb;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.semester-summary {
+    background: #102b4e;
+    color: #ffffff;
+    padding: 15px 20px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 17px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+}
+
+.semester-summary::-webkit-details-marker {
+    display: none;
+}
+
+.summary-meta {
+    font-size: 13px;
+    font-weight: normal;
+    color: #eab548;
+}
+
+.semester-body {
+    padding: 18px 20px;
+}
+
+.year-accordion {
+    border: 1px solid #dce3eb;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+.year-summary {
+    background: #f3f6fa;
+    color: #102b4e;
+    padding: 12px 16px;
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+}
+
+.year-summary::-webkit-details-marker {
+    display: none;
+}
+
+.year-body {
+    padding: 14px 16px;
+}
+
+/* Tables & Blue View Button (Announcements & Notes/PYQs) */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.portal-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+}
+
+.portal-table th,
+.portal-table td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    border-right: 1px solid #eef2f7;
+    vertical-align: middle;
+}
+
+.portal-table th {
+    background: #ffffff;
+    color: #111827;
+    font-weight: bold;
+}
+
+.portal-table tbody tr:nth-child(odd) {
+    background: #f8f9fa;
+}
+
+.date-col {
+    white-space: nowrap;
+    color: #374151;
+}
+
+.ref-subtext {
+    font-size: 12px;
+    color: #637186;
+    margin-top: 3px;
+}
+
+.view-btn {
+    display: inline-block;
+    background: #146ef5;
+    color: #ffffff;
+    padding: 7px 14px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.view-btn:hover {
+    background: #0d56c4;
+}
+
+.exam-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.exam-missing,
+.muted-note {
+    font-size: 13px;
+    color: #8795a8;
+}
+
+.subject-code {
+    color: #637186;
+    font-size: 13px;
+}
+
+/* Events Photo Grid (EVENTS @SANSKARAM) */
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.event-card {
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.event-thumb {
+    width: 100%;
+    height: 200px;
+    background: #102b4e;
+    overflow: hidden;
+}
+
+.event-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.event-thumb-placeholder {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    color: #eab548;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.event-card-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-grow: 1;
+}
+
+.event-date {
+    font-size: 12px;
+    font-weight: bold;
+    color: #637186;
+}
+
+.event-card-body h3 {
+    color: #102b4e;
+    font-size: 18px;
+}
+
+.event-desc {
+    color: #4a596d;
+    font-size: 14px;
+    flex-grow: 1;
+}
+
+/* People / Faculty Grid (Full-bleed portrait card with glass gradient overlay & animation) */
+.people-section {
+    background: #f5f7fa;
+}
+
+.people-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+@keyframes cardFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.person-card {
+    position: relative;
+    height: 360px;
+    border-radius: 26px;
+    overflow: hidden;
+    background: #102b4e;
+    border: 3px solid #ffffff;
+    box-shadow: 0 10px 28px rgba(16, 43, 78, 0.12);
+    animation: cardFadeUp 0.55s ease both;
+    animation-delay: calc(var(--card-index, 0) * 55ms);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.person-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 36px rgba(16, 43, 78, 0.22);
+}
+
+.person-bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.person-card:hover .person-bg-img {
+    transform: scale(1.06);
+}
+
+.person-bg-fallback {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #102b4e, #244d77);
+    display: grid;
+    place-items: center;
+}
+
+.person-bg-fallback span {
+    color: #eab548;
+    font-size: 64px;
+    font-weight: bold;
+}
+
+.person-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 56px 22px 22px;
+    background: linear-gradient(
+        to top,
+        rgba(8, 18, 34, 0.92) 0%,
+        rgba(8, 18, 34, 0.65) 55%,
+        rgba(8, 18, 34, 0) 100%
+    );
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    transition: padding-bottom 0.3s ease;
+}
+
+.person-card:hover .person-overlay {
+    padding-bottom: 26px;
+}
+
+.person-overlay h3 {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 4px;
+}
+
+.person-overlay p {
+    color: rgba(255, 255, 255, 0.84);
+    font-size: 14px;
+    line-height: 1.35;
+}
+
+/* Footer */
+footer {
+    background: #102b4e;
+    color: white;
+    padding: 25px 0;
+    text-align: center;
+}
+
+/* Mobile responsive design */
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .university h1 {
+        font-size: 23px;
+    }
+
+    .search {
+        width: 100%;
+    }
+
+    .search input {
+        flex: 1;
+        width: 0;
+    }
+
+    .nav-links {
+        flex-direction: column;
+    }
+
+    .hero h2 {
+        font-size: 34px;
+    }
+
+    .about,
+    .updates-grid,
+    .course-grid,
+    .resources-grid,
+    .events-grid,
+    .people-grid,
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .dean {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ course.name }} — Notes | Sanskaram University{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="{% url 'portal:home' %}">Home</a> /
+            <a href="{% url 'portal:academics_list' %}">Academics</a> /
+            <a href="{% url 'portal:course_detail' course.slug %}">{{ course.name }}</a> /
+            <span>Notes</span>
+        </div>
+        <h2 class="section-title">{{ course.name }} — Lecture Notes</h2>
+        <div class="underline"></div>
+        <p class="banner-subtitle">Select a semester below to view subjects and open their notes PDFs.</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <div class="accordion-list">
+            {% for sem in semesters %}
+                <details class="semester-accordion" {% if forloop.first %}open{% endif %}>
+                    <summary class="semester-summary">
+                        <span>{{ sem.title }}</span>
+                        <span class="summary-meta">{{ sem.subjects.count }} Subjects</span>
+                    </summary>
+                    <div class="semester-body">
+                        {% if sem.subjects.all %}
+                            <table class="portal-table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Subject Code</th>
+                                        <th>Subject Name</th>
+                                        <th>Notes</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for subject in sem.subjects.all %}
+                                        <tr>
+                                            <td>{{ forloop.counter }}</td>
+                                            <td>{{ subject.code|default:"—" }}</td>
+                                            <td>{{ subject.name }}</td>
+                                            <td>
+                                                {% if subject.notes_pdf %}
+                                                    <a href="{{ subject.notes_pdf.url }}" target="_blank" rel="noopener" class="view-btn">
+                                                        View
+                                                    </a>
+                                                {% else %}
+                                                    <span class="muted-note">Not uploaded</span>
+                                                {% endif %}
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        {% else %}
+                            <p class="muted-note">No subjects added for {{ sem.title }} yet.</p>
+                        {% endif %}
+                    </div>
+                </details>
+            {% empty %}
+                <p>No semesters configured for this course yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

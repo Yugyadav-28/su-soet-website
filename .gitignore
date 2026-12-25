@@ -1,0 +1,14 @@
+# Python / Django
+.venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+db.sqlite3
+staticfiles/
+.env
+
+# macOS
+.DS_Store
+
+# Local generated media (in production use Supabase Storage)
+media/

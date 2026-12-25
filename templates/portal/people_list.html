@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}People — Faculty &amp; Leadership | Sanskaram University{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="{% url 'portal:home' %}">Home</a> / <span>People</span>
+        </div>
+        <h2 class="section-title">People — School of Engineering &amp; Technology</h2>
+        <div class="underline"></div>
+        <p class="banner-subtitle">Meet our Dean, Professors, Associate Professors, and Assistant Professors.</p>
+    </div>
+</section>
+
+<section class="people-section">
+    <div class="container">
+        <div class="people-grid">
+            {% for person in faculty %}
+                <article class="person-card" style="--card-index: {{ forloop.counter0 }};">
+                    {% if person.photo %}
+                        <img src="{{ person.photo.url }}" alt="{{ person.name }}" class="person-bg-img">
+                    {% else %}
+                        <div class="person-bg-fallback" aria-hidden="true">
+                            <span>{{ person.name|slice:":1"|upper }}</span>
+                        </div>
+                    {% endif %}
+                    <div class="person-overlay">
+                        <h3>{{ person.name }}</h3>
+                        <p>{{ person.designation }}</p>
+                    </div>
+                </article>
+            {% empty %}
+                <p>No faculty members have been added yet. Add them from the Admin panel.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

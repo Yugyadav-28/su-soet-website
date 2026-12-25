@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Announcements | Sanskaram University{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="{% url 'portal:home' %}">Home</a> / <span>Announcements</span>
+        </div>
+        <h2 class="section-title">ANNOUNCEMENTS</h2>
+        <div class="underline"></div>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <div class="table-wrapper">
+            <table class="portal-table announcements-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Date</th>
+                        <th>Particular</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in announcements %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td class="date-col">{{ item.published_date|date:"d M Y" }}</td>
+                            <td>
+                                <strong>{{ item.particular }}</strong>
+                                {% if item.reference_label %}
+                                    <div class="ref-subtext">Reference: {{ item.reference_label }}</div>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if item.get_reference_link %}
+                                    <a href="{{ item.get_reference_link }}" target="_blank" rel="noopener" class="view-btn">
+                                        ⬇ View
+                                    </a>
+                                {% else %}
+                                    <span class="muted-note">No attachment</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="4">No announcements have been added yet.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}

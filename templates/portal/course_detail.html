@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ course.name }} | Sanskaram University{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="{% url 'portal:home' %}">Home</a> /
+            <a href="{% url 'portal:academics_list' %}">Academics</a> /
+            <span>{{ course.name }}</span>
+        </div>
+        <div class="course-header-meta">
+            <span class="degree-badge">{{ course.get_degree_level_display }}</span>
+            <span class="sem-badge">{{ course.total_semesters }} Semesters</span>
+        </div>
+        <h2 class="section-title">{{ course.name }}</h2>
+        <div class="underline"></div>
+    </div>
+</section>
+
+<section>
+    <div class="container course-detail-layout">
+        <div class="about-course-box">
+            <h3>About the Course</h3>
+            <div class="course-description">
+                {{ course.about_course|linebreaks }}
+            </div>
+
+            <div class="syllabus-box">
+                <div>
+                    <h4>Course Syllabus</h4>
+                    <p>Download or view the official curriculum and credit structure for {{ course.name }}.</p>
+                </div>
+                {% if course.syllabus_pdf %}
+                    <a href="{{ course.syllabus_pdf.url }}" target="_blank" rel="noopener" class="btn">
+                        Explore Syllabus (PDF) →
+                    </a>
+                {% else %}
+                    <span class="muted-note">Syllabus PDF not uploaded yet.</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="resources-grid">
+            <article class="resource-card">
+                <h3>Find Notes</h3>
+                <p>Access semester-wise (1–{{ course.total_semesters }}) lecture notes and study material for every subject in {{ course.name }}.</p>
+                <a href="{% url 'portal:course_notes' course.slug %}" class="btn">
+                    Find Notes →
+                </a>
+            </article>
+
+            <article class="resource-card">
+                <h3>Find PYQs</h3>
+                <p>Browse previous year question papers organized by semester, year, subject, and exam type (Mid-Term 1, Mid-Term 2, End-Term).</p>
+                <a href="{% url 'portal:course_pyqs' course.slug %}" class="btn">
+                    Find PYQs →
+                </a>
+            </article>
+        </div>
+    </div>
+</section>
+{% endblock %}

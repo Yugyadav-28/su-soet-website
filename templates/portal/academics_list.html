@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Academics — Engineering Courses | Sanskaram University{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="{% url 'portal:home' %}">Home</a> / <span>Academics</span>
+        </div>
+        <h2 class="section-title">Engineering &amp; Technology Programmes</h2>
+        <div class="underline"></div>
+        <p class="banner-subtitle">Select a programme below to view course details, syllabus, semester-wise notes, and previous year question papers.</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <div class="course-grid">
+            {% for course in courses %}
+                <article class="course-card">
+                    <div class="course-card-top">
+                        <span class="degree-badge">{{ course.get_degree_level_display }}</span>
+                        <span class="sem-badge">{{ course.total_semesters }} Semesters</span>
+                    </div>
+                    <h3>{{ course.name }}</h3>
+                    <p>{{ course.short_description|default:course.about_course|truncatewords:24 }}</p>
+                    <a href="{% url 'portal:course_detail' course.slug %}" class="btn">
+                        Explore Course →
+                    </a>
+                </article>
+            {% empty %}
+                <p>No courses are currently available. Please add courses from the Admin panel.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

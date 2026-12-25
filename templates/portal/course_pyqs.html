@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ course.name }} — PYQs | Sanskaram University{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="{% url 'portal:home' %}">Home</a> /
+            <a href="{% url 'portal:academics_list' %}">Academics</a> /
+            <a href="{% url 'portal:course_detail' course.slug %}">{{ course.name }}</a> /
+            <span>PYQs</span>
+        </div>
+        <h2 class="section-title">{{ course.name }} — Previous Year Question Papers</h2>
+        <div class="underline"></div>
+        <p class="banner-subtitle">Expand a semester, choose a year, and view End-Term, Mid-Term 1, or Mid-Term 2 question papers.</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <div class="accordion-list">
+            {% for sem_item in semester_data %}
+                <details class="semester-accordion" {% if forloop.first %}open{% endif %}>
+                    <summary class="semester-summary">
+                        <span>{{ sem_item.semester.title }}</span>
+                        <span class="summary-meta">{{ sem_item.year_blocks|length }} Year(s)</span>
+                    </summary>
+                    <div class="semester-body">
+                        {% if sem_item.year_blocks %}
+                            {% for yr_block in sem_item.year_blocks %}
+                                <details class="year-accordion" {% if forloop.first %}open{% endif %}>
+                                    <summary class="year-summary">
+                                        <span>Academic Year {{ yr_block.year }}</span>
+                                        <span class="summary-meta">{{ yr_block.subjects|length }} Subjects</span>
+                                    </summary>
+                                    <div class="year-body">
+                                        <table class="portal-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>#</th>
+                                                    <th>Subject</th>
+                                                    <th>Exam Papers</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% for subj_row in yr_block.subjects %}
+                                                    <tr>
+                                                        <td>{{ forloop.counter }}</td>
+                                                        <td>
+                                                            <strong>{{ subj_row.subject.name }}</strong>
+                                                            {% if subj_row.subject.code %}
+                                                                <span class="subject-code">({{ subj_row.subject.code }})</span>
+                                                            {% endif %}
+                                                        </td>
+                                                        <td>
+                                                            <div class="exam-buttons">
+                                                                {% for exam in subj_row.exams %}
+                                                                    {% if exam.pyq %}
+                                                                        <a href="{{ exam.pyq.question_paper_pdf.url }}" target="_blank" rel="noopener" class="view-btn">
+                                                                            {{ exam.label }} — View
+                                                                        </a>
+                                                                    {% else %}
+                                                                        <span class="exam-missing">{{ exam.label }}: N/A</span>
+                                                                    {% endif %}
+                                                                {% endfor %}
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </details>
+                            {% endfor %}
+                        {% else %}
+                            <p class="muted-note">No PYQs uploaded for {{ sem_item.semester.title }} yet.</p>
+                        {% endif %}
+                    </div>
+                </details>
+            {% empty %}
+                <p>No semesters configured for this course yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

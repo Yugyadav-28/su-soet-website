@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Sanskaram University — School of Engineering &amp; Technology{% endblock %}
+
+{% block content %}
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h2>Engineering and Technology</h2>
+            <p>Shaping Engineers,<br>
+               Advancing Innovations</p>
+
+            <a href="{% url 'portal:academics_list' %}" class="btn">
+                Explore Academics →
+            </a>
+
+            <a href="{% url 'portal:people_list' %}" class="btn btn-outline">
+                Meet Our Faculty
+            </a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container about">
+            <div>
+                <h2 class="section-title">
+                    About the Department
+                </h2>
+                <div class="underline"></div>
+
+                <p>
+                    The School of Engineering and Technology
+                    encourages students to develop technical
+                    knowledge, practical skills, and creativity.
+                </p>
+
+                <p>
+                    Our department promotes innovation,
+                    teamwork, research, and real-world learning.
+                </p>
+
+                <a href="{% url 'portal:academics_list' %}" class="btn">
+                    Explore Department →
+                </a>
+            </div>
+
+            <img src="{% static 'images/clgF.jpg' %}" alt="Department">
+        </div>
+    </section>
+
+    <section class="dean-section" id="people">
+        <div class="container">
+            <h2 class="section-title">
+                Message from the Dean / HOD
+            </h2>
+            <div class="underline"></div>
+
+            <div class="dean">
+                {% if dean and dean.photo %}
+                    <img src="{{ dean.photo.url }}" alt="{{ dean.name }}">
+                {% else %}
+                    <img src="{% static 'images/Dean.jpg' %}" alt="Dean profile">
+                {% endif %}
+
+                <div>
+                    <h3>
+                        {% if dean %}{{ dean.name }}{% else %}Prof. Ganesh Kumar Dixit{% endif %}<br>
+                        {% if dean %}{{ dean.designation }}{% else %}Professor, Dean of SOET{% endif %}
+                    </h3>
+
+                    <p>
+                        Welcome to the School of Engineering
+                        and Technology. Our mission is to
+                        encourage curiosity, technical
+                        excellence, and responsible innovation.
+                    </p>
+
+                    <a href="{% url 'portal:people_list' %}" class="btn">
+                        Meet All Faculty →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events & Announcements Dual Panel (matching reference layout) -->
+    <section class="updates-band" id="events-announcements">
+        <div class="container updates-grid">
+            <div class="updates-panel">
+                <h2 class="updates-heading">EVENTS</h2>
+                <ul class="updates-list">
+                    {% for event in events %}
+                        <li>
+                            <a href="{% if event.get_reference_link %}{{ event.get_reference_link }}{% else %}{% url 'portal:events_list' %}#event-{{ event.id }}{% endif %}"
+                               {% if event.get_reference_link %}target="_blank" rel="noopener"{% endif %}
+                               class="update-item-link">
+                                <span class="arrow-badge" aria-hidden="true">↗</span>
+                                <span class="update-text">
+                                    {{ event.title }}
+                                    <small class="update-meta">{{ event.event_date|date:"d M Y" }}{% if event.reference_label %} &bull; {{ event.reference_label }}{% endif %}</small>
+                                </span>
+                            </a>
+                        </li>
+                    {% empty %}
+                        <li class="update-empty">No upcoming events posted yet.</li>
+                    {% endfor %}
+                </ul>
+                <a href="{% url 'portal:events_list' %}" class="view-all-link">View all Events</a>
+            </div>
+
+            <div class="updates-panel">
+                <h2 class="updates-heading">ANNOUNCEMENTS</h2>
+                <ul class="updates-list">
+                    {% for item in announcements %}
+                        <li>
+                            <a href="{% if item.get_reference_link %}{{ item.get_reference_link }}{% else %}{% url 'portal:announcements_list' %}{% endif %}"
+                               {% if item.get_reference_link %}target="_blank" rel="noopener"{% endif %}
+                               class="update-item-link">
+                                <span class="arrow-badge" aria-hidden="true">↗</span>
+                                <span class="update-text">
+                                    {{ item.particular }}
+                                    <small class="update-meta">{{ item.published_date|date:"d M Y" }}{% if item.reference_label %} &bull; {{ item.reference_label }}{% endif %}</small>
+                                </span>
+                            </a>
+                        </li>
+                    {% empty %}
+                        <li class="update-empty">No announcements posted yet.</li>
+                    {% endfor %}
+                </ul>
+                <a href="{% url 'portal:announcements_list' %}" class="view-all-link">View all Announcements</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="academics">
+        <div class="container cards">
+            <article class="card">
+                <h3>Academics</h3>
+                <p>Explore engineering courses, syllabi, semester notes, and PYQs.</p>
+                <a href="{% url 'portal:academics_list' %}" class="card-link">Explore Courses →</a>
+            </article>
+
+            <article class="card" id="news">
+                <h3>Events &amp; Announcements</h3>
+                <p>Discover campus events, circulars, results, and admission updates.</p>
+                <div class="card-links-row">
+                    <a href="{% url 'portal:events_list' %}" class="card-link">Events →</a>
+                    <a href="{% url 'portal:announcements_list' %}" class="card-link">Announcements →</a>
+                </div>
+            </article>
+
+            <article class="card" id="committee">
+                <h3>Committee</h3>
+                <p>Learn about academic committees, technical clubs, and student activities.</p>
+            </article>
+        </div>
+    </section>
+{% endblock %}
