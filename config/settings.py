@@ -10,6 +10,15 @@ import dj_database_url
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# Load .env locally if present (for running migrate / seed_demo_data against Supabase)
+_env_file = BASE_DIR / '.env'
+if _env_file.is_file():
+    for _line in _env_file.read_text(encoding='utf-8').splitlines():
+        _line = _line.strip()
+        if _line and not _line.startswith('#') and '=' in _line:
+            _key, _val = _line.split('=', 1)
+            os.environ.setdefault(_key.strip(), _val.strip().strip('"').strip("'"))
+
 SECRET_KEY = os.environ.get(
     'DJANGO_SECRET_KEY',
     'django-insecure-vy&u#+q%+lqt(f3$nuoj1qbj6856ugzh-c&#v_c99nux4us+f7',

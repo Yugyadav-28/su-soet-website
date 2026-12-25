@@ -67,7 +67,15 @@ def build_placeholder_png(width: int, height: int, bg_rgb: tuple, label: str) ->
 class Command(BaseCommand):
     help = 'Seed demo courses, semesters, subjects, PYQs, events, announcements, and admin user.'
 
+    def add_arguments(self, parser):
+        parser.add_argument(
+            '--reupload',
+            action='store_true',
+            help='Re-upload all demo PDFs and images to the configured storage backend (e.g., Supabase S3).',
+        )
+
     def handle(self, *args, **options):
+        self.reupload = options['reupload']
         self._ensure_superuser()
         self._seed_faculty()
         self._seed_courses()
@@ -140,7 +148,7 @@ class Command(BaseCommand):
                     img.save(sample_path, format='JPEG')
                 matched_path = sample_path
 
-            if not person.photo and matched_path.exists():
+            if (not person.photo or self.reupload) and matched_path.exists():
                 person.photo.save(
                     f'{norm}{matched_path.suffix.lower()}',
                     ContentFile(matched_path.read_bytes()),
@@ -295,7 +303,7 @@ class Command(BaseCommand):
                     'display_order': c_data['order'],
                 },
             )
-            if not course.syllabus_pdf:
+            if not course.syllabus_pdf or self.reupload:
                 pdf_bytes = build_minimal_pdf(f'{course.name} - Official Syllabus')
                 course.syllabus_pdf.save(
                     f'{course.slug}_syllabus.pdf',
@@ -320,7 +328,7 @@ class Command(BaseCommand):
                             'display_order': subj_num,
                         },
                     )
-                    if not subj.notes_pdf:
+                    if not subj.notes_pdf or self.reupload:
                         notes_bytes = build_minimal_pdf(
                             f'{course.name} | {sem.title} | {subj.name} Notes'
                         )
@@ -336,20 +344,24 @@ class Command(BaseCommand):
                             ('mid_term_1', 'Mid-Term 1'),
                             ('mid_term_2', 'Mid-Term 2'),
                         ):
+                            pdf_name = f'{course.slug}_s{sem_num}_subj{subj_num}_{yr}_{exam_key}.pdf'
+                            pdf_bytes = build_minimal_pdf(
+                                f'{course.name} {sem.title} {subj.name} {yr} {exam_label}'
+                            )
                             pyq, pyq_created = PYQ.objects.get_or_create(
                                 subject=subj,
                                 year=yr,
                                 exam_type=exam_key,
                                 defaults={
-                                    'question_paper_pdf': ContentFile(
-                                        build_minimal_pdf(
-                                            f'{course.name} {sem.title} {subj.name} {yr} {exam_label}'
-                                        ),
-                                        name=f'{course.slug}_s{sem_num}_subj{subj_num}_{yr}_{exam_key}.pdf',
-                                    )
+                                    'question_paper_pdf': ContentFile(pdf_bytes, name=pdf_name)
                                 },
                             )
-                            _ = pyq_created
+                            if not pyq_created and self.reupload:
+                                pyq.question_paper_pdf.save(
+                                    pdf_name,
+                                    ContentFile(pdf_bytes),
+                                    save=True,
+                                )
 
     def _seed_events(self):
         demo_events = [
@@ -370,13 +382,13 @@ class Command(BaseCommand):
                     'is_featured': True,
                 },
             )
-            if not ev.image:
+            if not ev.image or self.reupload:
                 ev.image.save(
                     f'event_{idx}.png',
                     ContentFile(build_placeholder_png(640, 360, (16, 43, 78), title[:32])),
                     save=False,
                 )
-            if not ev.reference_pdf:
+            if not ev.reference_pdf or self.reupload:
                 ev.reference_pdf.save(
                     f'event_{idx}_ref.pdf',
                     ContentFile(build_minimal_pdf(f'Event Reference: {title}')),
@@ -402,7 +414,7 @@ class Command(BaseCommand):
                     'is_featured': True,
                 },
             )
-            if not ann.reference_pdf:
+            if not ann.reference_pdf or self.reupload:
                 ann.reference_pdf.save(
                     f'announcement_{idx}_ref.pdf',
                     ContentFile(build_minimal_pdf(f'Announcement: {particular}')),
